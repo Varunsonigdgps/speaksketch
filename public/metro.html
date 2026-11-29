@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Metro Ticket by Voice</title>
+  <meta name="description" content="Book a Delhi Metro ticket by talking. Prototype: tickets are demo only.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/metro.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Back to SpeakSketch">
+      <img src="/icon.svg" alt="" width="28" height="28">
+      <span>Metro by voice</span>
+    </a>
+    <div class="topbar-right">
+      <span id="parserBadge" class="badge" title="Which model understands what you say"></span>
+      <button id="muteBtn" class="icon-btn" aria-pressed="false" aria-label="Mute spoken replies">🔊</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <p class="demo-banner">Prototype for Delhi Metro journeys. No payment is taken and tickets are <b>not valid for travel</b>.</p>
+
+    <div class="lang-bar">
+      <label class="lang-field">
+        <span class="stop-label">Language · भाषा</span>
+        <select id="langSelect" aria-label="Language you speak"></select>
+      </label>
+      <label class="lang-field">
+        <span class="stop-label">Reply in</span>
+        <select id="replyMode" aria-label="How replies are written">
+          <option value="same">Same as I write</option>
+          <option value="native">Language's own script</option>
+          <option value="roman">English letters</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="card journey" aria-label="Your journey">
+      <div class="stop">
+        <span class="stop-label">From</span>
+        <input id="fromInput" list="stationList" placeholder="Say or type a station" autocomplete="off">
+      </div>
+      <button id="swapBtn" class="swap" aria-label="Swap from and to">⇅</button>
+      <div class="stop">
+        <span class="stop-label">To</span>
+        <input id="toInput" list="stationList" placeholder="Where to?" autocomplete="off">
+      </div>
+      <div class="count-row">
+        <span class="stop-label">Tickets</span>
+        <button class="step" id="minusBtn" aria-label="One less ticket">−</button>
+        <span id="countText" aria-live="polite">1</span>
+        <button class="step" id="plusBtn" aria-label="One more ticket">+</button>
+      </div>
+      <datalist id="stationList"></datalist>
+    </section>
+
+    <section id="routeCard" class="card route" hidden aria-live="polite">
+      <div class="route-top">
+        <div>
+          <div id="routeSummary" class="route-summary"></div>
+          <div id="routeMeta" class="muted small"></div>
+        </div>
+        <div class="fare"><span id="fareTotal"></span><small id="fareEach"></small></div>
+      </div>
+      <ol id="legs" class="legs"></ol>
+      <p class="muted small" id="fareNote"></p>
+      <button id="bookBtn" class="btn primary wide">Book ticket</button>
+    </section>
+
+    <div id="options" class="options" hidden></div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+
+    <section id="ticket" class="card ticket" hidden aria-label="Your ticket">
+      <div class="ticket-head">
+        <span>🚇 Metro QR ticket</span>
+        <span class="demo-stamp">DEMO · NOT VALID</span>
+      </div>
+      <canvas id="qr" width="168" height="168" aria-label="Demo QR code"></canvas>
+      <div id="ticketRoute" class="ticket-route"></div>
+      <div id="ticketMeta" class="muted small"></div>
+      <button id="newBtn" class="btn wide">New journey</button>
+    </section>
+  </main>
+
+  <div id="dock" class="dock">
+    <div id="dockHint" class="dock-hint">Say "Rajiv Chowk se Hauz Khas", or dictate with Wispr Flow.</div>
+    <div class="dock-row">
+      <textarea id="voiceText" rows="1" placeholder="Speak or type…" aria-label="What you said"></textarea>
+      <button id="micBtn" class="mic" aria-label="Start speaking"><span class="mic-icon">🎙️</span><span class="ring"></span></button>
+      <button id="sendBtn" class="send" aria-label="Send">➤</button>
+    </div>
+    <div id="dockStatus" class="dock-status" aria-live="polite"></div>
+  </div>
+
+  <script src="/metro-lang.js"></script>
+  <script src="/metro.js"></script>
+</body>
+</html>

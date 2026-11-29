@@ -1,0 +1,7 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "epochs": 2.0,
+  "minutes": 61.3,
+  "val_loss": 0.0019275977974757552,
+  "train_examples": 10000
+}

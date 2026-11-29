@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakSketch Deck</title>
+<style>
+  :root {
+    --bg: #FFF9F2; --ink: #2B2118; --muted: #7A6A5C; --line: #EADFD2;
+    --accent: #E8590C; --accent-soft: #FFE8D6; --card: #FFFFFF; --dark: #1C1510;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #D9CFC4; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); }
+  .slide {
+    width: 1280px; height: 720px; margin: 24px auto; padding: 64px 80px;
+    background: var(--bg); position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,.15);
+    page-break-after: always; break-after: page;
+  }
+  @media print { html, body { background: var(--bg); } .slide { margin: 0; box-shadow: none; } }
+  .slide.dark { background: var(--dark); color: #FFF3E6; }
+  .slide.accent { background: var(--accent); color: #fff; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .dark .kicker { color: #FFA94D; }
+  h1 { font-size: 88px; line-height: 1; margin: 0; letter-spacing: -.03em; }
+  h2 { font-size: 46px; line-height: 1.08; margin: 0 0 28px; letter-spacing: -.02em; max-width: 1000px; }
+  p { margin: 0; }
+  .lead { font-size: 26px; line-height: 1.35; color: var(--muted); max-width: 900px; }
+  .dark .lead { color: #D8C6B4; }
+  .num { position: absolute; right: 40px; bottom: 28px; font-size: 13px; color: var(--muted); }
+  .dark .num, .accent .num { color: rgba(255,255,255,.6); }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 24px; }
+  .brand img { width: 48px; height: 48px; }
+  .grid { display: grid; gap: 22px; flex: 1; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .dark .card { background: #2A2019; border-color: #3B2E24; }
+  .card h3 { font-size: 23px; margin: 0 0 10px; }
+  .card p { font-size: 18px; line-height: 1.45; color: var(--muted); }
+  .dark .card p { color: #D8C6B4; }
+  .big { font-size: 56px; font-weight: 800; color: var(--accent); letter-spacing: -.02em; line-height: 1; margin-bottom: 10px; }
+  .src { font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 14px; }
+  .dark .src { color: #A8957F; }
+  .quote { font-size: 19px; font-style: italic; color: var(--ink); margin: 12px 0; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: #9C3D07; }
+  .emoji { font-size: 44px; margin-bottom: 8px; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; flex: 1; align-items: start; }
+  .phone { text-align: center; }
+  .phone .frame { background: #111; border-radius: 30px; padding: 8px; height: 400px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; display: block; }
+  .phone b { display: block; font-size: 20px; margin-top: 14px; }
+  .phone span { font-size: 15px; color: var(--muted); }
+  .step { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; margin-right: 6px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 17px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+  th { background: #F6EDE3; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td.us { background: var(--accent-soft); font-weight: 600; }
+  .yes { color: #2F9E44; font-weight: 700; }
+  .no { color: #C92A2A; }
+  .funnel { display: flex; flex-direction: column; gap: 14px; justify-content: center; flex: 1; }
+  .bar { border-radius: 18px; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .bar b { font-size: 36px; }
+  .bar span { font-size: 18px; opacity: .95; max-width: 560px; }
+  .bar small { display: block; font-size: 15px; opacity: .85; }
+  .phase { border-top: 6px solid var(--accent); }
+  .phase .when { font-size: 14px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+  ul.clean { list-style: none; padding: 0; margin: 10px 0 0; }
+  ul.clean li { font-size: 18px; line-height: 1.4; padding: 7px 0 7px 26px; position: relative; color: var(--muted); }
+  ul.clean li::before { content: "●"; color: var(--accent); position: absolute; left: 0; font-size: 12px; top: 11px; }
+  .dark ul.clean li { color: #D8C6B4; }
+  .price { font-size: 40px; font-weight: 800; margin: 6px 0; }
+  .price small { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .center { text-align: center; align-items: center; justify-content: center; }
+  .wave { position: absolute; right: 70px; top: 150px; width: 500px; opacity: .95; }
+  .big { white-space: nowrap; }
+  .bar > span:last-child { white-space: nowrap; font-weight: 700; }
+  .bar > span:first-child { max-width: 600px; }
+  ul.clean li { font-size: 20px; }
+  .card p { font-size: 19px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide dark">
+  <div class="brand"><img src="../public/icon.svg" alt="">SpeakSketch</div>
+  <div style="margin-top:120px">
+    <h1>Say your idea.<br><span style="color:#FFA94D">See it come alive.</span></h1>
+    <p class="lead" style="margin-top:28px">A voice-first pitch builder for India's next million founders,<br>in Hinglish, Tanglish and every mix in between.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 560 300" aria-hidden="true">
+    <g fill="#E8590C">
+      <rect x="10" y="120" width="22" height="60" rx="11"/><rect x="50" y="80" width="22" height="140" rx="11"/>
+      <rect x="90" y="40" width="22" height="220" rx="11"/><rect x="130" y="95" width="22" height="110" rx="11"/>
+      <rect x="170" y="60" width="22" height="180" rx="11"/><rect x="210" y="110" width="22" height="80" rx="11"/>
+    </g>
+    <g fill="none" stroke="#FFA94D" stroke-width="5" stroke-linecap="round"><path d="M250 150h40"/><path d="M280 135l14 15-14 15"/></g>
+    <rect x="320" y="40" width="200" height="220" rx="22" fill="#FFE8A3"/>
+    <text x="420" y="170" font-size="84" text-anchor="middle">💡</text>
+  </svg>
+  <p style="margin-top:auto;color:#A8957F;font-size:16px">Wispr Flow × Scaler Hackathon · Team [your team name]</p>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>Great ideas die in the notes app, because showing them is too hard.</h2>
+  <div class="grid g3">
+    <div class="card"><div class="emoji">🗒️</div><h3>Words don't carry it</h3><p>Explaining an app or a business out loud gets blank faces. People need to <i>see</i> it.</p></div>
+    <div class="card"><div class="emoji">⌨️</div><h3>Typing gets in the way</h3><p>Hinglish or Tamil on a phone keyboard is slow and full of autocorrect errors. Details get cut.</p></div>
+    <div class="card"><div class="emoji">💸</div><h3>Showing costs too much</h3><p>Mock-ups need design tools, a free weekend, or money to pay someone. Most don't have any of these.</p></div>
+  </div>
+  <div class="grid g2" style="flex:none;margin-top:22px">
+    <div class="card" style="display:flex;gap:22px;align-items:center"><div class="big">4.3 Cr</div><p>students in Indian higher education, all expected to pitch projects and ideas</p></div>
+    <div class="card" style="display:flex;gap:22px;align-items:center"><div class="big">6.3 Cr</div><p>micro, small and medium businesses that need to explain what they sell</p></div>
+  </div>
+  <p class="src">Sources: AISHE 2021-22 (Ministry of Education); Ministry of MSME annual report.</p>
+  <div class="num">2</div>
+</section>
+
+<!-- 3. Users -->
+<section class="slide">
+  <div class="kicker">Who we build for</div>
+  <h2>People with good ideas, a phone, and no time to learn design tools.</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Student · Indore</span><p class="quote">"Mere paas idea hai, par slides banane mein poora weekend chala jaata hai."</p><p>2nd-year B.Tech, pitching at the college E-cell next week. Thinks in Hinglish.</p></div>
+    <div class="card"><span class="tag">Home tiffin maker · Coimbatore</span><p class="quote">"Naan solradhu purinjidum, aana type panna kashtam."</p><p>Wants office customers to understand her daily dabba subscription. Speaks Tanglish.</p></div>
+    <div class="card"><span class="tag">Tuition teacher · Lucknow</span><p class="quote">"Parents ko samjhana hai ki mera online batch kaise kaam karega."</p><p>Needs a short explainer for parents' WhatsApp groups. Never opened Canva.</p></div>
+  </div>
+  <p class="src">Representative user profiles from our team's conversations; quotes are illustrative.</p>
+  <div class="num">3</div>
+</section>
+
+<!-- 4. Solution -->
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h2 style="margin-bottom:22px">Talk. Watch. Fix it by talking.</h2>
+  <div class="phones">
+    <div class="phone"><div class="frame"><img src="img/1-talk.jpg" alt="Talking about the idea"></div><b><span class="step">1</span>Talk</b><span>Any language mix. Asks only what's missing.</span></div>
+    <div class="phone"><div class="frame"><img src="img/2-check.jpg" alt="Checking the summary"></div><b><span class="step">2</span>Check</b><span>"Sahi hai?" Correct one point by voice.</span></div>
+    <div class="phone"><div class="frame"><img src="img/3-pitch.jpg" alt="Storyboard scenes"></div><b><span class="step">3</span>Fix by talking</b><span>"Isko emotional banao." Undo anytime.</span></div>
+    <div class="phone"><div class="frame"><img src="img/4-play.jpg" alt="Narrated player"></div><b><span class="step">4</span>Play & share</b><span>Narrated pitch, one link, WhatsApp.</span></div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5. Why voice -->
+<section class="slide dark">
+  <div class="kicker">Why voice, and why now</div>
+  <h2>Talking is how ideas actually come out.</h2>
+  <div class="grid g2">
+    <div class="card"><div class="big">~3×</div><h3>faster than typing on a phone</h3><p>When we type we edit ourselves and drop details. When we talk, the whole idea comes out, including the small things that make it ours.</p><p class="src" style="padding-top:12px">Ruan et al., Stanford University, 2016 (English and Mandarin speech vs. touch keyboard)</p></div>
+    <div class="card">
+      <ul class="clean">
+        <li><b style="color:#FFF3E6">No skill needed.</b> Prompts need prompt writing and editors need design. Everyone can already talk.</li>
+        <li><b style="color:#FFF3E6">Your own language.</b> Hinglish and Tanglish are how most of India really speaks.</li>
+        <li><b style="color:#FFF3E6">Fixing is faster too.</b> "Move that up" takes two seconds to say.</li>
+        <li><b style="color:#FFF3E6">Ideas don't wait for a desk.</b> They come on a bus or a walk.</li>
+        <li><b style="color:#FFF3E6">Now possible.</b> Wispr Flow gets accents and code-mixing right, and fast, free AI models turn speech into structure in seconds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6. Built for real conditions -->
+<section class="slide">
+  <div class="kicker">Working prototype</div>
+  <h2>Built for noisy hostels, mixed languages and misheard words.</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🎙️ Wispr Flow first</h3><p>Dictate into SpeakSketch with Wispr Flow; we detect it and send automatically. The Flow API plugs in with one key. Browser mic and typing as backups.</p></div>
+    <div class="card"><h3>🔊 Noisy rooms</h3><p>Quick noise check, then hold-to-talk. If confidence is below 0.6 we don't guess; we ask "say that once more?"</p></div>
+    <div class="card"><h3>🔀 Mixed languages</h3><p>Follow-up questions come back in the user's own mix: "Aur paisa kaise aayega?" The pitch stays in clear English.</p></div>
+    <div class="card"><h3>❓ Unclear requests</h3><p>"Delete it" with nothing selected? We highlight scenes and ask "Which scene?" Never a silent wrong edit.</p></div>
+    <div class="card"><h3>↩️ Safe to experiment</h3><p>Every change flashes, says what it did and offers Undo. Deletes always ask first.</p></div>
+    <div class="card"><h3>🛟 Never breaks</h3><p>AI timeout? Retry once, then a simple version. One command to run: <code>docker compose up</code>.</p></div>
+  </div>
+  <div class="num">6</div>
+</section>
+
+<!-- 6b. Fine-tuned for India -->
+<section class="slide dark">
+  <div class="kicker">Our own fine-tuned model</div>
+  <h2>Book a Delhi Metro ticket by voice, in 10 Indian languages.</h2>
+  <div class="grid" style="grid-template-columns: 1.05fr 1fr">
+    <div class="card">
+      <p class="quote" style="color:#FFF3E6;font-style:normal">"Bhaiya Rajiv Chowk se house khas ka do ticket"</p>
+      <p class="quote" style="color:#FFF3E6;font-style:normal">"রাজীব চক থেকে হৌজ খাস দুটো টিকিট দিন"</p>
+      <p class="quote" style="color:#FFF3E6;font-style:normal">"ராஜீவ் சௌக் இலிருந்து ஹவுஸ் காஸ் க்கு ரெண்டு டிக்கெட்"</p>
+      <p style="margin-top:14px">↓ all become <b style="color:#FFA94D">Rajiv Chowk → Hauz Khas, 2 tickets, ₹64</b>, with a reply in the same language and a demo QR ticket.</p>
+      <ul class="clean" style="margin-top:14px">
+        <li>English, Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi, Kannada, Malayalam, in their own script or English letters</li>
+        <li>243 stations, misheard and old names ("house khas", "HUDA City Centre")</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qwen2.5-1.5B + LoRA, trained on a laptop</h3>
+      <table style="font-size:16px;margin-top:6px;background:#2A2019;border-color:#3B2E24">
+        <tr><th style="background:#3B2E24;color:#D8C6B4">Hand-written requests</th><th style="background:#3B2E24;color:#D8C6B4">Right</th><th style="background:#3B2E24;color:#D8C6B4">Time</th></tr>
+        <tr><td style="border-color:#3B2E24">Groq gpt-oss-120b · 9 Indian languages</td><td style="border-color:#3B2E24">93.8%</td><td style="border-color:#3B2E24">2.7 s</td></tr>
+        <tr><td style="border-color:#3B2E24"><b>Ours, fine-tuned · 9 Indian languages</b></td><td style="border-color:#3B2E24"><b style="color:#FFA94D">95.8%</b></td><td style="border-color:#3B2E24"><b style="color:#FFA94D">0.7 s</b></td></tr>
+        <tr><td style="border-color:#3B2E24"><b>Ours, fine-tuned · English/Hinglish</b></td><td style="border-color:#3B2E24"><b style="color:#FFA94D">98%</b></td><td style="border-color:#3B2E24">0.6 s</td></tr>
+        <tr><td style="border-color:#3B2E24">Same 1.5B model before training</td><td style="border-color:#3B2E24">6%</td><td style="border-color:#3B2E24">–</td></tr>
+      </table>
+      <p style="margin-top:12px">61 minutes on one RTX 4060 laptop GPU · 36 MB adapter · runs locally, no API key, no rate limit</p>
+    </div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 7. Market -->
+<section class="slide">
+  <div class="kicker">Addressable market</div>
+  <h2>Everyone who has to explain an idea, starting with the ones typing fails.</h2>
+  <div class="grid" style="grid-template-columns: 1.4fr 1fr">
+    <div class="funnel">
+      <div class="bar" style="background:#2B2118"><span><b>~10 Cr</b><small>TAM · Indian students in higher education + MSME owners who need to pitch or explain</small></span><span>4.3 Cr + 6.3 Cr</span></div>
+      <div class="bar" style="background:#9C3D07;margin:0 50px"><span><b>~2 Cr</b><small>SAM · in Tier-2/3 cities, on smartphones, pitching or selling regularly</small></span><span>~20%</span></div>
+      <div class="bar" style="background:#E8590C;margin:0 100px"><span><b>10 lakh</b><small>SOM · active users in 3 years via campuses + WhatsApp</small></span><span>5% of SAM</span></div>
+    </div>
+    <div class="card" style="align-self:center">
+      <h3>Revenue at SOM</h3>
+      <p>10 lakh users × 5% paying × ₹99/month</p>
+      <div class="price">≈ ₹6 Cr <small>ARR</small></div>
+      <p>plus campus and incubator plans on top.</p>
+      <p class="src">SAM share, paid conversion and pricing are our working assumptions, to be tested in pilots. TAM figures: AISHE 2021-22, Ministry of MSME.</p>
+    </div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 8. Business model -->
+<section class="slide">
+  <div class="kicker">Business model</div>
+  <h2>Free to start, cheap to run, paid when it matters.</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Free</span><div class="price">₹0</div><ul class="clean"><li>3 pitches a month</li><li>Voice editing and undo</li><li>Share link and WhatsApp</li><li>"Made with SpeakSketch" on every share, which doubles as our growth loop</li></ul></div>
+    <div class="card" style="border:2px solid var(--accent)"><span class="tag">Pro</span><div class="price">₹99 <small>/ month</small></div><ul class="clean"><li>Unlimited pitches</li><li>MP4 video export</li><li>Real illustrations instead of icons</li><li>Natural Hindi, Tamil and Telugu voices</li></ul></div>
+    <div class="card"><span class="tag">Campus & Incubator</span><div class="price">₹15k <small>/ year</small></div><ul class="clean"><li>For E-cells, incubators and coaching institutes</li><li>Pro for all members</li><li>Event mode for demo days and hackathons</li></ul></div>
+  </div>
+  <p class="src">Running costs stay low: a pitch is a few short calls to a fast, low-cost model, and speech-to-text and text-to-speech can run on the device.</p>
+  <div class="num">9</div>
+</section>
+
+<!-- 9. Dependencies -->
+<section class="slide">
+  <div class="kicker">Downstream dependencies</div>
+  <h2 style="margin-bottom:20px">What we rely on, and what we do if it fails.</h2>
+  <table>
+    <tr><th style="width:17%">Layer</th><th style="width:22%">Provider today</th><th style="width:28%">Why</th><th>Risk → backup</th></tr>
+    <tr><td><b>Voice input</b></td><td>Wispr Flow app; Wispr Flow API (gated)</td><td>Handles accents, fillers and Hinglish; no typing</td><td>API needs approval → app dictation today, browser speech recognition, typing</td></tr>
+    <tr><td><b>Understanding & writing</b></td><td>Groq (gpt-oss-120b) or Google Gemini Flash</td><td>Free tiers, fast, JSON output</td><td>Limits or outage → retry, switch provider, then built-in rules; swappable (Claude, OpenAI)</td></tr>
+    <tr><td><b>Spoken replies</b></td><td>Browser text-to-speech</td><td>Free, works on the device</td><td>Robotic on some phones → Sarvam Bulbul or Google Cloud TTS (Pro)</td></tr>
+    <tr><td><b>Illustrations</b></td><td>Emoji cards + written visual brief</td><td>Zero cost, instant</td><td>Next: an image model for Pro users</td></tr>
+    <tr><td><b>Hosting & data</b></td><td>Docker, any cloud</td><td>One command to run anywhere</td><td>Cloud credits from programs; pitches stored as small JSON files</td></tr>
+    <tr><td><b>Distribution</b></td><td>Share links, WhatsApp</td><td>Where our users already are</td><td>No app-store dependency; works as a web app</td></tr>
+  </table>
+  <div class="num">10</div>
+</section>
+
+<!-- 10. GTM -->
+<section class="slide">
+  <div class="kicker">Go-to-market</div>
+  <h2>Start where pitching is mandatory, then ride WhatsApp.</h2>
+  <div class="grid g3">
+    <div class="card phase"><div class="when">Months 0–3 · Campuses</div><h3 style="margin-top:8px">20 E-cells & hackathons</h3><ul class="clean"><li>Student ambassadors in Tier-2/3 colleges</li><li>"Pitch in 60 seconds" workshops at fests</li><li>Free event mode for demo days</li></ul></div>
+    <div class="card phase"><div class="when">Months 3–9 · WhatsApp loop</div><h3 style="margin-top:8px">Every pitch is an ad</h3><ul class="clean"><li>Shared pitches carry "Made with SpeakSketch"</li><li>Reels in Hindi and Tamil showing idea → pitch</li><li>Home-business and teacher WhatsApp communities</li></ul></div>
+    <div class="card phase"><div class="when">Months 9–18 · Partners</div><h3 style="margin-top:8px">Incubators & upskilling</h3><ul class="clean"><li>College incubators and Startup India events</li><li>Upskilling platforms for project demos</li><li>Paid campus plans</li></ul></div>
+  </div>
+  <p class="src" style="font-size:15px;color:var(--ink)"><b>What we'll track:</b> pitches made per user · shares per pitch · new users per share · week-4 retention · free → Pro conversion</p>
+  <div class="num">11</div>
+</section>
+
+<!-- 11. Competition -->
+<section class="slide">
+  <div class="kicker">Why us</div>
+  <h2 style="margin-bottom:20px">Others start with typing in English. We start with talking in your language.</h2>
+  <table>
+    <tr><th></th><th>Input</th><th>Your language mix</th><th>Visual first draft</th><th>Fix by talking</th><th>Skill needed</th></tr>
+    <tr><td><b>Canva / PowerPoint</b></td><td>Typing, dragging</td><td class="no">Limited</td><td class="yes">Yes, by hand</td><td class="no">No</td><td>Design</td></tr>
+    <tr><td><b>ChatGPT and other chatbots</b></td><td>Typed prompts</td><td>Partly</td><td class="no">Text only</td><td class="no">No</td><td>Prompt writing</td></tr>
+    <tr><td><b>AI video tools</b></td><td>Typed prompts</td><td class="no">Mostly English</td><td class="yes">Yes</td><td class="no">No</td><td>Video editing</td></tr>
+    <tr><td class="us"><b>SpeakSketch</b></td><td class="us">Voice (Wispr Flow)</td><td class="us yes">Hinglish, Tanglish, more</td><td class="us yes">Yes, in seconds</td><td class="us yes">Yes</td><td class="us">None</td></tr>
+  </table>
+  <div class="num">12</div>
+</section>
+
+<!-- 12. Roadmap & ask -->
+<section class="slide">
+  <div class="kicker">Next 90 days</div>
+  <h2>From prototype to 5 campus pilots.</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Build</h3><ul class="clean"><li>Wispr Flow API as the main mic path</li><li>MP4 export of the narrated pitch</li><li>Real illustrations per scene</li><li>Natural Hindi, Tamil and Telugu voices</li><li>Installable phone app (PWA)</li></ul></div>
+    <div class="card"><h3>What would help us</h3><ul class="clean"><li>Wispr Flow API access</li><li>Cloud and AI credits for pilots</li><li>Intros to 5 college E-cells and incubators</li><li>Mentors in consumer growth for Bharat</li></ul></div>
+  </div>
+  <div class="num">13</div>
+</section>
+
+<!-- 13. Close -->
+<section class="slide accent center">
+  <h1 style="font-size:96px">If you can say it,<br>you can see it.</h1>
+  <p style="font-size:24px;margin-top:36px;opacity:.95">SpeakSketch · Team [your team name]</p>
+  <p style="font-size:18px;margin-top:10px;opacity:.85">[Name 1] · [Name 2] · [Name 3] · [Name 4]</p>
+  <p style="font-size:16px;margin-top:28px;opacity:.85">Repo: [GitHub link] · Demo video: [YouTube link]</p>
+  <div class="num">14</div>
+</section>
+
+</body>
+</html>

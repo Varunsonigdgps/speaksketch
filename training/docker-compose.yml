@@ -1,0 +1,30 @@
+# Fine-tuning and evaluation on an NVIDIA GPU. Run from the repo root:
+#   docker compose -f training/docker-compose.yml run --rm train
+#   docker compose -f training/docker-compose.yml run --rm eval
+# Models are kept in the "metro-models" Docker volume (about 3 GB), not in the project folder.
+x-gpu: &gpu
+  build: .
+  volumes:
+    - metro-models:/models
+    - ./data:/data
+    - ./handwritten-test.json:/data/handwritten-test.json:ro
+    - ./handwritten-multilingual.json:/data/handwritten-multilingual.json:ro
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+services:
+  train:
+    <<: *gpu
+    command: python train.py
+  eval:
+    <<: *gpu
+    command: python evaluate.py
+
+volumes:
+  metro-models:
+    name: metro-models

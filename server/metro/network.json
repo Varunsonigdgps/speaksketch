@@ -1,0 +1,140 @@
+{
+  "source": "Wikipedia per-line pages for Delhi Metro, fetched 2026-11-29. Open stations only. km = distance from the first station where the source gives it, else null (estimated from line length).",
+  "fareNote": "Estimated fare from distance slabs. Check DMRC for the exact fare.",
+  "fareSlabs": [[2, 11], [5, 21], [12, 32], [21, 43], [32, 54], [9999, 64]],
+  "airportExpressFare": 64,
+  "lines": [
+    { "id": "red", "name": "Red Line", "color": "#E2231A", "lengthKm": 34.55, "segments": [[
+      ["Shaheed Sthal (New Bus Adda)", 0], ["Hindon River", null], ["Arthala", null], ["Mohan Nagar", null], ["Shyam Park", null],
+      ["Major Mohit Sharma Rajendra Nagar", null], ["Raj Bagh", null], ["Shaheed Nagar", null], ["Dilshad Garden", 9.63], ["Jhilmil", null],
+      ["Mansarovar Park", null], ["Shahdara", 12.49], ["Welcome", null], ["Seelampur", null], ["Shastri Park", null], ["Kashmere Gate", null],
+      ["Tis Hazari", 20.84], ["Pulbangash", null], ["Pratap Nagar", null], ["Shastri Nagar", null], ["Inderlok", 25.71], ["Kanhaiya Nagar", null],
+      ["Keshav Puram", null], ["Netaji Subhash Place", null], ["Kohat Enclave", null], ["Madhuban Chowk", null], ["Rohini", null],
+      ["Dr. Baba Saheb Ambedkar Hospital", null], ["Rithala", 34.55]
+    ]]},
+    { "id": "yellow", "name": "Yellow Line", "color": "#FFCB05", "lengthKm": 49.02, "segments": [[
+      ["Samaypur Badli", 0], ["Rohini Sector 18, 19", null], ["Haiderpur Badli Mor", null], ["Jahangirpuri", 4.38], ["Adarsh Nagar", null],
+      ["Azadpur", null], ["Model Town", null], ["Guru Tegh Bahadur Nagar", null], ["Vishwavidyalaya", 10.76], ["Vidhan Sabha", null],
+      ["Civil Lines", null], ["Kashmere Gate", 14.82], ["Chandni Chowk", null], ["Chawri Bazar", null], ["New Delhi", null], ["Rajiv Chowk", null],
+      ["Patel Chowk", null], ["Central Secretariat", 21.44], ["Seva Teerth", null], ["Lok Kalyan Marg", null], ["Jor Bagh", null],
+      ["Dilli Haat - INA", null], ["AIIMS", null], ["Green Park", null], ["Hauz Khas", null], ["Malviya Nagar", null], ["Saket", null],
+      ["Qutab Minar", 33.2], ["Chhatarpur", null], ["Sultanpur", null], ["Ghitorni", null], ["Arjan Garh", null], ["Guru Dronacharya", null],
+      ["Sikanderpur", null], ["MG Road", null], ["IFFCO Chowk", null], ["Millennium City Centre Gurugram", 49.02]
+    ]]},
+    { "id": "blue", "name": "Blue Line", "color": "#0072BC", "lengthKm": 56.11, "segments": [[
+      ["Noida Electronic City", 0], ["Noida Sector 62", null], ["Noida Sector 59", null], ["Noida Sector 61", null], ["Noida Sector 52", null],
+      ["Noida Sector 34", null], ["Noida City Centre", null], ["Golf Course", null], ["Botanical Garden", null], ["Noida Sector 18", null],
+      ["Noida Sector 16", null], ["Noida Sector 15", null], ["New Ashok Nagar", null], ["Mayur Vihar Extension", null], ["Mayur Vihar-I", null],
+      ["Akshardham", null], ["Yamuna Bank", null], ["Indraprastha", null], ["Supreme Court", null], ["Mandi House", null], ["Barakhamba Road", null],
+      ["Rajiv Chowk", null], ["Ramakrishna Ashram Marg", null], ["Jhandewalan", null], ["Karol Bagh", null], ["Rajendra Place", null],
+      ["Patel Nagar", null], ["Shadipur", null], ["Kirti Nagar", null], ["Moti Nagar", null], ["Ramesh Nagar", null], ["Rajouri Garden", null],
+      ["Tagore Garden", null], ["Subhash Nagar", null], ["Tilak Nagar", null], ["Janakpuri East", null], ["Janakpuri West", null],
+      ["Uttam Nagar East", null], ["Uttam Nagar West", null], ["Nawada", null], ["Dwarka Mor", null], ["Dwarka", null], ["Dwarka Sector 14", null],
+      ["Dwarka Sector 13", null], ["Dwarka Sector 12", null], ["Dwarka Sector 11", null], ["Dwarka Sector 10", null], ["Dwarka Sector 9", null],
+      ["Dwarka Sector 8", null], ["Dwarka Sector 21", 56.11]
+    ]]},
+    { "id": "blue-branch", "name": "Blue Line (Vaishali branch)", "color": "#0072BC", "lengthKm": 8.51, "segments": [[
+      ["Yamuna Bank", 0], ["Laxmi Nagar", null], ["Nirman Vihar", null], ["Preet Vihar", null], ["Karkarduma", null], ["Anand Vihar", null],
+      ["Kaushambi", null], ["Vaishali", 8.51]
+    ]]},
+    { "id": "green", "name": "Green Line", "color": "#00A651", "lengthKm": 26.28, "segments": [[
+      ["Inderlok", 0], ["Ashok Park Main", null], ["Punjabi Bagh East", null], ["Punjabi Bagh West", null], ["Shivaji Park", null], ["Madipur", null],
+      ["Paschim Vihar East", null], ["Paschim Vihar West", null], ["Peeragarhi", null], ["Udyog Nagar", null], ["Maharaja Surajmal Stadium", null],
+      ["Nangloi", null], ["Nangloi Railway Station", null], ["Rajdhani Park", null], ["Mundka", 15.1], ["Mundka Industrial Area", null],
+      ["Ghevra", null], ["Tikri Kalan", null], ["Tikri Border", null], ["Pandit Shree Ram Sharma", null], ["Bahadurgarh City", null],
+      ["Brigadier Hoshiyar Singh", null]
+    ]]},
+    { "id": "green-branch", "name": "Green Line (Kirti Nagar branch)", "color": "#00A651", "lengthKm": 3.5, "segments": [[
+      ["Ashok Park Main", 0], ["Satguru Ram Singh Marg", null], ["Kirti Nagar", 3.5]
+    ]]},
+    { "id": "violet", "name": "Violet Line", "color": "#8E44AD", "lengthKm": 46.34, "segments": [[
+      ["Kashmere Gate", 0], ["Lal Qila", null], ["Jama Masjid", null], ["Delhi Gate", null], ["ITO", 5.07], ["Mandi House", 6.04], ["Janpath", null],
+      ["Central Secretariat", 9.27], ["Khan Market", null], ["Jawaharlal Nehru Stadium", null], ["Jangpura", null], ["Lajpat Nagar", null],
+      ["Moolchand", null], ["Kailash Colony", null], ["Nehru Place", null], ["Kalkaji Mandir", null], ["Govindpuri", null],
+      ["Harkesh Nagar Okhla", null], ["Jasola Apollo", null], ["Sarita Vihar", 24.61], ["Mohan Estate", null], ["Tughlakabad Station", null],
+      ["Badarpur Border", 29.43], ["Sarai", null], ["NHPC Chowk", null], ["Mewla Maharajpur", null], ["Sector 28", null], ["Badkhal Mor", null],
+      ["Old Faridabad", null], ["Neelam Chowk Ajronda", null], ["Bata Chowk", null], ["Escorts Mujesar", 42.99], ["Sant Surdas (Sihi)", null],
+      ["Raja Nahar Singh", 46.34]
+    ]]},
+    { "id": "pink", "name": "Pink Line", "color": "#EC7AA9", "lengthKm": 69.0, "loop": true, "segments": [[
+      ["Maujpur - Babarpur", null], ["Yamuna Vihar", null], ["Bhajanpura", null], ["Khajuri Khas", null], ["Nanaksar - Sonia Vihar", null],
+      ["Jagatpur - Wazirabad", null], ["Jharoda Majra", null], ["Burari", null], ["Majlis Park", null], ["Azadpur", null], ["Shalimar Bagh", null],
+      ["Netaji Subhash Place", null], ["Shakurpur", null], ["Punjabi Bagh West", null], ["ESI - Basaidarapur", null], ["Rajouri Garden", null],
+      ["Mayapuri", null], ["Naraina Vihar", null], ["Delhi Cantt.", null], ["Durgabai Deshmukh South Campus", null],
+      ["Sir M. Vishweshwaraiah Moti Bagh", null], ["Bhikaji Cama Place", null], ["Sarojini Nagar", null], ["Dilli Haat - INA", null],
+      ["South Extension", null], ["Lajpat Nagar", null], ["Vinobapuri", null], ["Ashram", null], ["Sarai Kale Khan - Nizamuddin", null],
+      ["Mayur Vihar-I", null], ["Shree Ram Mandir Mayur Vihar", null], ["Trilokpuri - Sanjay Lake", null], ["East Vinod Nagar - Mayur Vihar-II", null],
+      ["Mandawali - West Vinod Nagar", null], ["IP Extension", null], ["Anand Vihar", null], ["Karkarduma", null], ["Karkarduma Court", null],
+      ["Krishna Nagar", null], ["East Azad Nagar", null], ["Welcome", null], ["Jaffrabad", null]
+    ]]},
+    { "id": "pink-branch", "name": "Pink Line (Shiv Vihar branch)", "color": "#EC7AA9", "lengthKm": 4.0, "segments": [[
+      ["Maujpur - Babarpur", null], ["Gokulpuri", null], ["Johri Enclave", null], ["Shiv Vihar", null]
+    ]]},
+    { "id": "magenta", "name": "Magenta Line", "color": "#B5179E", "lengthKm": null, "segments": [
+      [["Majlis Park", null], ["Bhalaswa", null], ["Haiderpur Badli Mor", null], ["Haiderpur Village", null], ["Uttari Pitampura-Prashant Vihar", null],
+       ["Madhuban Chowk", null], ["Deepali Chowk", null]],
+      [["Krishna Park Extension", null], ["Janakpuri West", null], ["Dabri Mor - Janakpuri South", null], ["Dashrathpuri", null], ["Palam", null],
+       ["Sadar Bazar Cantonment", null], ["Terminal 1-IGI Airport", null], ["Shankar Vihar", null], ["Vasant Vihar", null], ["Munirka", null],
+       ["R. K. Puram", null], ["IIT", null], ["Hauz Khas", null], ["Panchsheel Park", null], ["Chirag Delhi", null], ["Greater Kailash", null],
+       ["Nehru Enclave", null], ["Kalkaji Mandir", null], ["Okhla NSIC", null], ["Sukhdev Vihar", null], ["Jamia Millia Islamia", null],
+       ["Okhla Vihar", null], ["Jasola Vihar Shaheen Bagh", null], ["Kalindi Kunj", null], ["Okhla Bird Sanctuary", null], ["Botanical Garden", null]]
+    ]},
+    { "id": "grey", "name": "Grey Line", "color": "#8C8C8C", "lengthKm": 5.19, "segments": [[
+      ["Dwarka", 0], ["Nangli", null], ["Najafgarh", null], ["Dhansa Bus Stand", 5.19]
+    ]]},
+    { "id": "airport", "name": "Airport Express", "color": "#F7941D", "lengthKm": 22.7, "airport": true, "segments": [[
+      ["New Delhi", 0], ["Shivaji Stadium", null], ["Dhaula Kuan", null], ["Delhi Aerocity", null], ["IGI Airport", null], ["Dwarka Sector 21", null],
+      ["Yashobhoomi Dwarka Sector - 25", 22.7]
+    ]]}
+  ],
+  "aliases": {
+    "Millennium City Centre Gurugram": ["HUDA City Centre", "Huda City Center", "Millennium City", "Gurgaon City Centre"],
+    "Seva Teerth": ["Udyog Bhawan"],
+    "Lok Kalyan Marg": ["Race Course", "Racecourse"],
+    "Dilli Haat - INA": ["INA", "Dilli Haat", "Delhi Haat"],
+    "Vishwavidyalaya": ["University", "Delhi University", "DU", "Vishwa Vidyalaya"],
+    "Qutab Minar": ["Qutub Minar", "Kutub Minar", "Qutab"],
+    "AIIMS": ["Aims", "AIIMS Hospital"],
+    "Kashmere Gate": ["Kashmiri Gate", "Kashmir Gate", "ISBT"],
+    "Rajiv Chowk": ["Rajeev Chowk", "CP", "Connaught Place"],
+    "Hauz Khas": ["House Khas", "Hoz Khas", "Hauz Kaas"],
+    "Chandni Chowk": ["Chandni Chauk", "Chandani Chowk"],
+    "Mayur Vihar-I": ["Mayur Vihar Phase 1", "Mayur Vihar One", "Mayur Vihar 1"],
+    "East Vinod Nagar - Mayur Vihar-II": ["Mayur Vihar Phase 2", "Mayur Vihar 2", "East Vinod Nagar"],
+    "Terminal 1-IGI Airport": ["Terminal 1", "T1", "Terminal One"],
+    "IGI Airport": ["Airport", "T3", "Terminal 3", "Delhi Airport"],
+    "Dwarka": ["Dwarka Kakrola", "Dwarka-Kakrola"],
+    "Noida Sector 18": ["Sector 18", "Sector Eighteen Noida", "Atta Market"],
+    "Noida City Centre": ["City Centre Noida", "Noida City Center"],
+    "Botanical Garden": ["Botanical", "Botanical Gardens"],
+    "New Delhi": ["New Delhi Railway Station", "NDLS"],
+    "Sarai Kale Khan - Nizamuddin": ["Nizamuddin", "Sarai Kale Khan", "Hazrat Nizamuddin"],
+    "Jawaharlal Nehru Stadium": ["JLN Stadium", "Nehru Stadium"],
+    "Guru Tegh Bahadur Nagar": ["GTB Nagar"],
+    "Netaji Subhash Place": ["NSP", "Netaji Subhash"],
+    "Dr. Baba Saheb Ambedkar Hospital": ["Ambedkar Hospital", "Rohini Sector 7"],
+    "Shaheed Sthal (New Bus Adda)": ["New Bus Adda", "Shaheed Sthal", "Ghaziabad"],
+    "Sir M. Vishweshwaraiah Moti Bagh": ["Moti Bagh"],
+    "Durgabai Deshmukh South Campus": ["South Campus", "Dhaula Kuan Pink"],
+    "R. K. Puram": ["RK Puram"],
+    "Delhi Cantt.": ["Delhi Cantt", "Delhi Cantonment"],
+    "ITO": ["I T O"],
+    "IIT": ["IIT Delhi", "I I T"],
+    "MG Road": ["M G Road", "Mehrauli Gurgaon Road"],
+    "IFFCO Chowk": ["Iffco Chowk"],
+    "Okhla NSIC": ["NSIC Okhla", "Okhla"],
+    "Jasola Vihar Shaheen Bagh": ["Shaheen Bagh", "Jasola Vihar"],
+    "Jamia Millia Islamia": ["Jamia"],
+    "Lal Qila": ["Red Fort", "Lal Quila"],
+    "Ramakrishna Ashram Marg": ["RK Ashram", "RK Ashram Marg"],
+    "Yashobhoomi Dwarka Sector - 25": ["Yashobhoomi", "Dwarka Sector 25", "IICC"],
+    "Delhi Aerocity": ["Aerocity"],
+    "Anand Vihar": ["Anand Vihar ISBT"],
+    "Inderlok": ["Inder Lok"],
+    "Kirti Nagar": ["Kirtinagar"],
+    "Laxmi Nagar": ["Lakshmi Nagar"],
+    "Badkhal Mor": ["Badkal Mor"],
+    "Raja Nahar Singh": ["Ballabhgarh"],
+    "Brigadier Hoshiyar Singh": ["Bahadurgarh"]
+  }
+}

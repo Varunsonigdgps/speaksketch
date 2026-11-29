@@ -1,0 +1,6 @@
+# Keep Unix line endings so Docker builds work on every OS
+* text=auto eol=lf
+*.safetensors binary
+*.pdf binary
+*.jpg binary
+*.png binary

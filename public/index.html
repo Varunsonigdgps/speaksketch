@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SpeakSketch</title>
+  <meta name="description" content="Say your idea. See it come alive.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SpeakSketch home">
+      <img src="/icon.svg" alt="" width="28" height="28">
+      <span>SpeakSketch</span>
+    </a>
+    <div class="topbar-right">
+      <span id="modeBadge" class="badge" title="Which AI is turning your words into a pitch"></span>
+      <button id="muteBtn" class="icon-btn" aria-pressed="false" title="Mute spoken replies" aria-label="Mute spoken replies">🔊</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 1-3. Talk: idea + follow-up questions -->
+    <section id="screen-talk" class="screen active" aria-labelledby="talkTitle">
+      <div class="hero">
+        <h1 id="talkTitle">Say your idea.<br>See it come alive.</h1>
+        <p class="muted">Talk about your idea. Hindi, Tamil, English, anything.</p>
+        <div class="chips" role="radiogroup" aria-label="Language you will speak">
+          <button class="chip active" data-lang="auto" role="radio" aria-checked="true">Auto</button>
+          <button class="chip" data-lang="en-IN" role="radio" aria-checked="false">English</button>
+          <button class="chip" data-lang="hi-IN" role="radio" aria-checked="false">हिन्दी</button>
+          <button class="chip" data-lang="ta-IN" role="radio" aria-checked="false">தமிழ்</button>
+          <button class="chip" data-lang="te-IN" role="radio" aria-checked="false">తెలుగు</button>
+          <button class="chip" data-lang="mr-IN" role="radio" aria-checked="false">मराठी</button>
+        </div>
+        <button class="try-sample linkish" id="sampleBtn">No idea handy? Try a sample</button>
+        <a class="metro-link" href="/metro">🚇 New: book a Delhi Metro ticket by voice →</a>
+      </div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. Check -->
+    <section id="screen-check" class="screen" aria-labelledby="checkTitle">
+      <h2 id="checkTitle">Did I get this right?</h2>
+      <div class="card check-card">
+        <label class="field-label" for="titleInput">Idea name</label>
+        <input id="titleInput" class="title-input" maxlength="40">
+        <p id="summaryText" class="summary"></p>
+        <dl id="pointsList" class="points"></dl>
+      </div>
+      <div class="length-pick" role="radiogroup" aria-label="Pitch length">
+        <span class="muted">Pitch length</span>
+        <button class="seg" data-len="30" role="radio" aria-checked="false">30 sec</button>
+        <button class="seg active" data-len="60" role="radio" aria-checked="true">60 sec</button>
+      </div>
+      <div class="row">
+        <button id="makeBtn" class="btn primary">Yes, make it</button>
+        <button id="fixBtn" class="btn">Fix something</button>
+      </div>
+    </section>
+
+    <!-- 5. Loading -->
+    <section id="screen-loading" class="screen" aria-live="polite">
+      <div class="sketching">
+        <div class="pencil" aria-hidden="true">✏️</div>
+        <p id="loadingText">Sketching scene 1 of 6…</p>
+        <div class="bar"><span id="loadingBar"></span></div>
+      </div>
+    </section>
+
+    <!-- 5-6. Pitch -->
+    <section id="screen-pitch" class="screen" aria-labelledby="pitchTitle">
+      <div class="pitch-head">
+        <div>
+          <h2 id="pitchTitle"></h2>
+          <p id="pitchMeta" class="muted"></p>
+        </div>
+        <div class="row tight">
+          <button id="playBtn" class="btn primary">▶ Play</button>
+          <button id="shareBtn" class="btn">Share</button>
+        </div>
+      </div>
+      <p id="fallbackNote" class="note" hidden></p>
+      <ol id="scenes" class="scenes"></ol>
+      <button id="restartBtn" class="linkish">Start a new idea</button>
+    </section>
+
+    <!-- 7. Share -->
+    <section id="screen-share" class="screen" aria-labelledby="shareTitle">
+      <h2 id="shareTitle">Your link is ready</h2>
+      <div class="card">
+        <input id="shareLink" class="share-link" readonly aria-label="Share link">
+        <div class="row wrap">
+          <button id="copyBtn" class="btn primary">Copy link</button>
+          <a id="waBtn" class="btn whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <button id="printBtn" class="btn">Save as PDF</button>
+        </div>
+        <p class="muted small">Anyone with the link can watch the pitch. Tip: press Play and screen-record it to get a video.</p>
+      </div>
+      <button id="backToPitch" class="linkish">← Back to editing</button>
+    </section>
+
+    <!-- Shared, read-only view -->
+    <section id="screen-view" class="screen" aria-labelledby="viewTitle">
+      <div class="pitch-head">
+        <div>
+          <h2 id="viewTitle"></h2>
+          <p class="muted">A pitch made with SpeakSketch</p>
+        </div>
+        <button id="viewPlay" class="btn primary">▶ Play</button>
+      </div>
+      <ol id="viewScenes" class="scenes readonly"></ol>
+      <a href="/" class="btn">Make your own</a>
+    </section>
+  </main>
+
+  <!-- Voice dock: every voice step goes through here -->
+  <div id="dock" class="dock">
+    <div id="dockHint" class="dock-hint">Tap the mic, or click the box and dictate with Wispr Flow.</div>
+    <div class="dock-row">
+      <textarea id="voiceText" rows="1" placeholder="Speak or type your idea…" aria-label="Your words"></textarea>
+      <button id="micBtn" class="mic" aria-label="Start speaking"><span class="mic-icon">🎙️</span><span class="ring"></span></button>
+      <button id="sendBtn" class="send" aria-label="Send">➤</button>
+    </div>
+    <div id="dockStatus" class="dock-status" aria-live="polite"></div>
+  </div>
+
+  <!-- Undo chip -->
+  <div id="chip" class="undo-chip" hidden>
+    <span id="chipText"></span>
+    <button id="chipUndo">Undo</button>
+  </div>
+
+  <!-- Confirm dialog -->
+  <div id="confirm" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmText">
+    <div class="modal-box">
+      <p id="confirmText"></p>
+      <div class="row">
+        <button id="confirmYes" class="btn danger">Yes</button>
+        <button id="confirmNo" class="btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player -->
+  <div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="Pitch player">
+    <button id="playerClose" class="icon-btn player-close" aria-label="Close player">✕</button>
+    <div class="player-stage">
+      <div id="playerEmoji" class="player-emoji"></div>
+      <div id="playerCaption" class="player-caption"></div>
+    </div>
+    <p id="playerSub" class="player-sub"></p>
+    <div id="playerDots" class="dots"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

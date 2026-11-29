@@ -1,0 +1,58 @@
+[
+  {"lang": "mr", "state": {"from": null, "to": null, "count": 1}, "said": "राजीव चौक पासून हौज खास पर्यंत दोन तिकिटं द्या", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "mr", "state": {"from": null, "to": null, "count": 1}, "said": "मला कश्मीरी गेट ला जायचं आहे", "expect": {"intent": "book", "from": null, "to": "Kashmere Gate", "count": null}},
+  {"lang": "mr", "state": {"from": null, "to": null, "count": 1}, "said": "Saket pasun Nehru Place la jaycha aahe", "expect": {"intent": "book", "from": "Saket", "to": "Nehru Place", "count": null}},
+  {"lang": "mr", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "kiti paise lagtil", "expect": {"intent": "fare", "from": null, "to": null, "count": null}},
+  {"lang": "mr", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "हो, बुक करा", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+  {"lang": "mr", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "aamhi teen jan aahot", "expect": {"intent": "book", "from": null, "to": null, "count": 3}},
+
+  {"lang": "bn", "state": {"from": null, "to": null, "count": 1}, "said": "রাজীব চক থেকে হৌজ খাস দুটো টিকিট দিন", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "bn", "state": {"from": null, "to": null, "count": 1}, "said": "আমি কাশ্মীরি গেট যাব", "expect": {"intent": "book", "from": null, "to": "Kashmere Gate", "count": null}},
+  {"lang": "bn", "state": {"from": null, "to": null, "count": 1}, "said": "Karol Bagh theke Saket jabo", "expect": {"intent": "book", "from": "Karol Bagh", "to": "Saket", "count": null}},
+  {"lang": "bn", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "koto taka lagbe", "expect": {"intent": "fare", "from": null, "to": null, "count": null}},
+  {"lang": "bn", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "হ্যাঁ বুক করো", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+  {"lang": "bn", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "না থাক", "expect": {"intent": "cancel", "from": null, "to": null, "count": null}},
+
+  {"lang": "ta", "state": {"from": null, "to": null, "count": 1}, "said": "ராஜீவ் சௌக் இலிருந்து ஹவுஸ் காஸ் க்கு ரெண்டு டிக்கெட்", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "ta", "state": {"from": null, "to": null, "count": 1}, "said": "சாகேத் க்கு போகணும்", "expect": {"intent": "book", "from": null, "to": "Saket", "count": null}},
+  {"lang": "ta", "state": {"from": null, "to": null, "count": 1}, "said": "kalkaji la irundhu botanical garden ku moonu ticket", "expect": {"intent": "book", "from": "Kalkaji Mandir", "to": "Botanical Garden", "count": 3}},
+  {"lang": "ta", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "எவ்வளவு ஆகும்", "expect": {"intent": "fare", "from": null, "to": null, "count": null}},
+  {"lang": "ta", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "சரி புக் பண்ணுங்க", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+
+  {"lang": "te", "state": {"from": null, "to": null, "count": 1}, "said": "రాజీవ్ చౌక్ నుంచి హౌజ్ ఖాస్ కి రెండు టికెట్లు కావాలి", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "te", "state": {"from": null, "to": null, "count": 1}, "said": "నేను కాశ్మీరీ గేట్ కి వెళ్ళాలి", "expect": {"intent": "book", "from": null, "to": "Kashmere Gate", "count": null}},
+  {"lang": "te", "state": {"from": null, "to": null, "count": 1}, "said": "Saket nunchi AIIMS ki entha", "expect": {"intent": "fare", "from": "Saket", "to": "AIIMS", "count": null}},
+  {"lang": "te", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "avunu book cheyyandi", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+  {"lang": "te", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "vaddu", "expect": {"intent": "cancel", "from": null, "to": null, "count": null}},
+
+  {"lang": "gu", "state": {"from": null, "to": null, "count": 1}, "said": "રાજીવ ચોક થી હૌઝ ખાસ ની બે ટિકિટ આપો", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "gu", "state": {"from": null, "to": null, "count": 1}, "said": "મારે ચાંદની ચોક જવું છે", "expect": {"intent": "book", "from": null, "to": "Chandni Chowk", "count": null}},
+  {"lang": "gu", "state": {"from": null, "to": null, "count": 1}, "said": "Karol Bagh thi Saket sudhi tran ticket aapo", "expect": {"intent": "book", "from": "Karol Bagh", "to": "Saket", "count": 3}},
+  {"lang": "gu", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "ketla paisa thase", "expect": {"intent": "fare", "from": null, "to": null, "count": null}},
+  {"lang": "gu", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "ha barabar", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+
+  {"lang": "pa", "state": {"from": null, "to": null, "count": 1}, "said": "ਰਾਜੀਵ ਚੌਕ ਤੋਂ ਹੌਜ਼ ਖ਼ਾਸ ਦੀਆਂ ਦੋ ਟਿਕਟਾਂ ਦੇ ਦਿਓ", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "pa", "state": {"from": null, "to": null, "count": 1}, "said": "ਮੈਂ ਕਸ਼ਮੀਰੀ ਗੇਟ ਜਾਣਾ ਹੈ", "expect": {"intent": "book", "from": null, "to": "Kashmere Gate", "count": null}},
+  {"lang": "pa", "state": {"from": null, "to": null, "count": 1}, "said": "Rajiv Chowk ton Hauz Khas da do ticket dena", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "pa", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "kinne paise lagne", "expect": {"intent": "fare", "from": null, "to": null, "count": null}},
+  {"lang": "pa", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "haan ji kar do", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+
+  {"lang": "kn", "state": {"from": null, "to": null, "count": 1}, "said": "ರಾಜೀವ್ ಚೌಕ್ ಇಂದ ಹೌಜ್ ಖಾಸ್ ಗೆ ಎರಡು ಟಿಕೆಟ್ ಕೊಡಿ", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "kn", "state": {"from": null, "to": null, "count": 1}, "said": "ನಾನು ಸಾಕೇತ್ ಗೆ ಹೋಗಬೇಕು", "expect": {"intent": "book", "from": null, "to": "Saket", "count": null}},
+  {"lang": "kn", "state": {"from": null, "to": null, "count": 1}, "said": "Mandi House inda Noida City Centre ge eshtu", "expect": {"intent": "fare", "from": "Mandi House", "to": "Noida City Centre", "count": null}},
+  {"lang": "kn", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "houdu book maadi", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+  {"lang": "kn", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "beda", "expect": {"intent": "cancel", "from": null, "to": null, "count": null}},
+
+  {"lang": "ml", "state": {"from": null, "to": null, "count": 1}, "said": "രാജീവ് ചൗക്കിൽ നിന്ന് ഹൗസ് ഖാസിലേക്ക് രണ്ട് ടിക്കറ്റ് വേണം", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "ml", "state": {"from": null, "to": null, "count": 1}, "said": "എനിക്ക് കാശ്മീരി ഗേറ്റ് പോകണം", "expect": {"intent": "book", "from": null, "to": "Kashmere Gate", "count": null}},
+  {"lang": "ml", "state": {"from": null, "to": null, "count": 1}, "said": "Saket il ninnu AIIMS lekku ethra", "expect": {"intent": "fare", "from": "Saket", "to": "AIIMS", "count": null}},
+  {"lang": "ml", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "athe book cheyyu", "expect": {"intent": "confirm", "from": null, "to": null, "count": null}},
+  {"lang": "ml", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "venda", "expect": {"intent": "cancel", "from": null, "to": null, "count": null}},
+
+  {"lang": "hi", "state": {"from": null, "to": null, "count": 1}, "said": "राजीव चौक से हौज खास के दो टिकट चाहिए", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "hi", "state": {"from": null, "to": null, "count": 1}, "said": "मुझे कश्मीरी गेट जाना है", "expect": {"intent": "book", "from": null, "to": "Kashmere Gate", "count": null}},
+  {"lang": "hi", "state": {"from": "Rajiv Chowk", "to": "Hauz Khas", "count": 1}, "said": "कितना लगेगा", "expect": {"intent": "fare", "from": null, "to": null, "count": null}},
+  {"lang": "auto", "state": {"from": null, "to": null, "count": 1}, "said": "Rajiv Chowk theke Hauz Khas duto ticket din", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "auto", "state": {"from": null, "to": null, "count": 1}, "said": "Rajiv Chowk thi Hauz Khas sudhi be ticket aapo", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}},
+  {"lang": "auto", "state": {"from": null, "to": null, "count": 1}, "said": "राजीव चौक पासून हौज खास पर्यंत दोन तिकिटे द्या", "expect": {"intent": "book", "from": "Rajiv Chowk", "to": "Hauz Khas", "count": 2}}
+]

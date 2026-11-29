@@ -1,0 +1,43 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. Without an AI key the app runs in demo mode with built-in rules.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-latest}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_BACKUP_MODEL: ${GROQ_BACKUP_MODEL:-openai/gpt-oss-20b}
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      # Fine-tuned metro ticket model; used only if the metro-model service below is running
+      METRO_MODEL_URL: ${METRO_MODEL_URL:-http://metro-model:8000}
+    volumes:
+      - pitches:/app/data
+    restart: unless-stopped
+
+  # Optional, needs an NVIDIA GPU and a trained model (see training/README.md):
+  #   docker compose --profile gpu up
+  metro-model:
+    profiles: ["gpu"]
+    build: ./training
+    command: python serve.py
+    volumes:
+      - metro-models:/models
+      - ./training/data/system-prompt.txt:/data/system-prompt.txt:ro
+      # The trained LoRA adapter (36 MB, in the repo). On first start the full model is built from it.
+      - ./training/adapter:/adapter:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  pitches:
+  metro-models:
+    name: metro-models
